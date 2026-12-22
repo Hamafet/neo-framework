@@ -1,3 +1,27 @@
+# Neo Framework 0.3.0 Preview 1 • Turn Skill và MO
+
+Bản thử trên WSL2 Ubuntu 24.04 CPU i7-10700, Ollama 0.40.24 cục bộ, chỉ loopback, một model trong bộ nhớ. Chạy skill YAML đã turn trước, có bật --assist. Thời gian một lượt gồm khởi động CLI và nạp hoặc đổi model nếu cần. [Bằng chứng từng lượt](./routing.jsonl) ghi metadata và kết quả, không chứa log nguồn.
+
+| Đầu vào | Kết quả | Model | Token vào / ra | Giây |
+|---|---|---|---:|---:|
+| Demo 4 bước | 9 phát hiện | Không | 0 / 0 | 0,095 |
+| [OpenWrt #8295](https://github.com/openwrt/openwrt/issues/8295) | PCIe DT, BAR, phụ thuộc kmod | Không | 0 / 0 | 0,128 |
+| [OpenWrt #17320](https://github.com/openwrt/openwrt/issues/17320) | PCI BAR, link lên lại | Không | 0 / 0 | 0,120 |
+| [OpenWrt #18405](https://github.com/openwrt/openwrt/issues/18405) | PCI BAR, MDIO timeout và probe, nhãn LINK | Phi-3 | 70 / 5 | 6,331 |
+| DHCP giả lập | DHCP | Phi-3 → Qwen | 135 / 12 | 8,214 |
+| PPPoE giả lập | PPPOE | Phi-3 → Qwen | 139 / 13 | 11,976 |
+| Lỗi thiếu ngữ cảnh | NEEDS_INPUT | Không | 0 / 0 | 0,142 |
+
+Đã lấy lần lượt 415, 284 và 281 dòng có dấu thời gian kernel từ phần mô tả ba issue. Không đóng gói log của bên thứ ba. Đây là phát lại dữ liệu công khai, chưa chạy trên board. Chỉ kiểm tra phát hiện và đường điều phối, không chứng nhận nguyên nhân gốc hay xác nhận lỗi đã hết. Phi-3 không đưa ra nhãn đủ căn cứ cho hai ca giả lập nên Qwen được gọi.
+
+Tổng 5 lượt sinh khớp log máy chủ, 344 token vào và 30 token ra. Bốn ca không gọi AI, gồm một ca yêu cầu bổ sung thông tin. Phí API cloud bằng 0. Chưa đo điện năng. Các log công khai đã được dùng để cải tiến quy tắc, nên kết quả là hồi quy. Bài thử không đo độ chính xác tổng quát.
+
+Kiểm thử mã gồm 270 bài MO Rust, 12 bài Turn Skill Rust, 36 bài framework cùng kiểm tra plugin và bản giải nén. Chưa kiểm chứng kết nối OpenCode bên ngoài, mọi biến thể YAML hay mọi workflow nhà cung cấp.
+
+## Dữ liệu tham khảo từ 0.2.1 Preview 2
+
+Các số dưới đây và benchmark.csv thuộc phiên bản trước, không phải số đo định tuyến 0.3.
+
 # Neo BSP • Phi-3 vs Qwen3.5 4B
 
 Đo trong WSL2 Ubuntu 24.04 trên Core i7-10700, CPU, Ollama 0.40.24. Mỗi lần chỉ nạp một model, một yêu cầu tại một thời điểm, chỉ có mạng loopback. Cả hai dùng Neo local worker từ binary phát hành, ngữ cảnh 4096, nhiệt độ 0, seed 42 và tối đa 12 token cho đáp án JSON. Chạy Phi-3 trước rồi Qwen. Thời gian bao gồm kiểm tra digest và yêu cầu HTTP nội bộ. Cache của Ollama có thể ảnh hưởng đến kết quả.

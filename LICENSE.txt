@@ -1,5 +1,6 @@
-Neo Framework preview v0.2.1-bsp-preview.2
+Neo Framework preview v0.3.0-preview.1
 Copyright (c) 2026 Hamafet. All rights reserved.
+Neo Mate binary included under these terms. Third-party notices are in THIRD_PARTY.txt.
 
 Hamafet grants you a non-exclusive right to download, install and use this
 unmodified binary and accompanying plugin for personal use and internal
