@@ -9494,3 +9494,9 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Neo 0.7.0 can dynamically load the Ubuntu libclang 18 shared library through
+its optional neo-clang helper. LLVM libraries and Clang resource headers
+are not bundled. The LLVM Project is distributed under the Apache License
+2.0 with LLVM Exceptions. See https://llvm.org/LICENSE.txt and the Ubuntu
+package copyright files for full notices.

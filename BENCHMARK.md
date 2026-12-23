@@ -1,3 +1,32 @@
+# Neo Framework 0.7.0 • Clang/LLVM 18
+
+[Đo lường và chuỗi gọi](./benchmark07.json) · [Danh sách tệp](./recovery.csv) · [Linux 6.6](https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz) · [OpenWrt v24.10.0](https://github.com/openwrt/openwrt/tree/v24.10.0)
+
+### Phạm vi đối chiếu
+
+So sánh theo đường dẫn của 7.493 tệp Tree-sitter từng báo lỗi trên cây Linux 6.6 gốc. Neo giữ nguyên cờ lỗi của Tree-sitter. Lớp Clang bổ sung định nghĩa và thay các cạnh gọi trực tiếp của hàm đã khớp bằng dữ liệu phân tích sau tiền xử lý. Các hàng trong CSV phân biệt clean (tệp C được Clang phân tích không lỗi), header (thấy ít nhất một khai báo), failed và uncovered. Hai cấu hình được lập chỉ mục độc lập. Không ghép đồ thị của các cấu hình khác nhau.
+
+| Chỉ số | Số tệp |
+|---|---:|
+| Tệp C gốc có AST Clang sạch | 1210 |
+| Header gốc quan sát được trong bản dịch sạch | 356 |
+| Còn lỗi Clang khi phân tích | 0 |
+| Chưa có bằng chứng từ hai cấu hình | 5927 |
+
+### Linux 6.6
+
+1. WSL2 Ubuntu 24.04 x86-64, cấu hình DSA ở phần 0.6.0. Build GCC bằng `make -j11 vmlinux modules` cho ra vmlinux và 9 module .ko. Tạo compile_commands.json bằng scripts/clang-tools/gen_compile_commands.py. Cây đã build có 57.013 tệp C/header, nhiều hơn 84 tệp so với cây gốc. Tree-sitter báo lỗi ở 7.498 tệp gồm 5 tệp tăng thêm. Không đưa tệp mới vào mẫu số 7.493.
+2. Từ 2.896 lệnh, lấy 2.850 tệp C duy nhất. Có 43 lệnh assembly, 2 bản ghi C trùng và một tệp C ẩn. Kết quả 2850/2.850 tệp Clang sạch, 12 worker, 402.014 giây gồm tạo index Tree-sitter. Chi phí CPU phụ thuộc tải máy, không tính thời gian build kernel. Có 810 tệp C trong nhóm gốc được phân tích thành công.
+3. Thử thêm 410 tệp mạng chưa có lệnh trong bản build chính. Dùng LLVM=1 trên bản sao allmodconfig x86-64, tắt BTF, module signing và WERROR. Kbuild tạo 400 object độc lập. 400/400 lệnh qua Clang. Mười mục không tạo được object theo cách này được liệt kê trong JSON, gồm tệp .c được include từ tệp khác, mã cho kiến trúc khác và mã cần BTF. Đã lần được hai cạnh Clang từ bcm_sf2_port_setup qua bcm_sf2_recalc_clock tới bcm_sf2_num_active_ports trong bcm_sf2.c. Đây là thử nghiệm bổ sung theo mục tiêu, không phải bản build thành công toàn bộ allmodconfig.
+4. Đường gọi MT7530 có 5 cạnh trực tiếp từ Clang và 2 ứng viên callback từ phân tích struct. Macro SYSCALL_DEFINE3 ở net/socket.c:1720 sinh chuỗi __x64_sys_socket → __se_sys_socket → __do_sys_socket → __sys_socket. Đã kiểm tra hai đầu chuỗi trong net/socket.o bằng nm. Kiểm tra symbol không xác nhận đường chạy runtime.
+
+### OpenWrt
+
+Quét toàn bộ 701 tệp C/header trong cây OpenWrt sau defconfig RAMIPS MT7621. Dùng 9 lệnh host scripts/config từ clang -MJ và 4 object driver Ralink MIPS32 little-endian (mt7530, mtk_eth_soc, mdio, ethtool). Driver dùng Linux 6.6 gốc, cấu hình chuẩn bị từ fragment mt7621, header generic OpenWrt và hai patch 894 ethtool_puts và 720 no-auto-carrier-off, thêm CONFIG_NET_RALINK_MDIO. Có cảnh báo so sánh kiểu con trỏ tại mtk_eth_soc.c:367. Không build firmware hoặc boot router. OpenWrt 24.10.0 dùng bản vá kernel 6.6.73 riêng trong quy trình build firmware chuẩn.
+
+Cả 13 lệnh qua Clang. Trong 82 tệp Tree-sitter báo lỗi có 6 tệp C được Clang phân tích thành công, 1 header có khai báo, 75 tệp chưa có bằng chứng. Hàm fe_driver_init sinh từ module_platform_driver tại mtk_eth_soc.c:1664 có trong object thực tế. Đường gọi MT7530 từ apply_config qua write_vlan_entry đến vtcr có 2 cạnh trực tiếp.
+
+Chạy lại bằng plugins/bench_kernel66.py, plugins/bench_openwrt.py và plugins/bench_compdb.py từ thư mục gốc dự án tương ứng sau khi index. Tất cả các truy vấn này dùng 0 lượt gọi model. Các bảng sau đây là số liệu lịch sử.
 # Neo Framework 0.6.0 • Linux và OpenWrt
 
 [JSON kết quả](./benchmark06.json) · [Linux 6.6](https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz) · [OpenWrt 24.10.0](https://github.com/openwrt/openwrt/tree/v24.10.0)

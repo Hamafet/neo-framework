@@ -1,4 +1,4 @@
-Neo Framework 0.6.0
+Neo Framework 0.7.0
 Copyright (c) 2026 Hamafet. All rights reserved.
 Neo Mate binary included under these terms. Third-party notices are in THIRD_PARTY.txt.
 

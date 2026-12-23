@@ -1,0 +1,680 @@
+{
+  "linux_6_6_baseline": 7493,
+  "unique_overlap": {
+    "uncovered": 5927,
+    "clean": 1210,
+    "header": 356
+  },
+  "linux": {
+    "tree_files": 92262,
+    "files": 57013,
+    "bytes": 1218662172,
+    "functions": 654721,
+    "call_sites": 3886941,
+    "initializers": 599702,
+    "literals": 562217,
+    "files_with_parse_errors": 7498,
+    "excluded_lines": 611774,
+    "unknown_conditions": 46159,
+    "decided_conditions": 44374,
+    "normalized_macros": 276780,
+    "dimensions": 384,
+    "config": "auto",
+    "config_sha256": "a7d26015ae009d84050666b3b88a1ad87ef96b07997e6f979619b14adaa8436a",
+    "clang": {
+      "version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "sha256": "a276b7784170283bd59fe893768ae68592d8b013e2c9437be68918188f4ea35e",
+      "entries": 2896,
+      "rejected": 0,
+      "parsed": 2850,
+      "failed": 0,
+      "headers": 3174,
+      "definitions": 79372,
+      "new_definitions": 4734,
+      "direct_calls": 476558,
+      "tree_sitter_error_overlap": {
+        "clean": 812,
+        "header": 277
+      }
+    },
+    "model_requests": 0,
+    "version": "0.7.0",
+    "seconds": 402.014,
+    "index_bytes": 762068992
+  },
+  "linux_replay": {
+    "verify_ms": 10447.0,
+    "measurements": [
+      {
+        "test": "probe",
+        "ms": [
+          259.5,
+          239.6,
+          230.3
+        ],
+        "median_ms": 239.6,
+        "top": [
+          [
+            "mt7621_pcie_probe",
+            502,
+            "literal"
+          ],
+          [
+            "xilinx_pcie_probe",
+            586,
+            "literal"
+          ],
+          [
+            "altera_pcie_probe",
+            785,
+            "literal"
+          ]
+        ]
+      },
+      {
+        "test": "pci",
+        "ms": [
+          321.1,
+          319.1,
+          329.2
+        ],
+        "median_ms": 321.1,
+        "top": [
+          [
+            "pci_assign_resource",
+            356,
+            "format_candidate"
+          ]
+        ]
+      },
+      {
+        "test": "link-down",
+        "ms": [
+          239.7,
+          236.2,
+          238.4
+        ],
+        "median_ms": 238.4,
+        "top": [
+          [
+            "phylink_link_down",
+            1408,
+            "literal"
+          ],
+          [
+            "skge_link_down",
+            1078,
+            "literal"
+          ],
+          [
+            "sky2_link_down",
+            2220,
+            "literal"
+          ]
+        ]
+      },
+      {
+        "test": "symbol",
+        "ms": [
+          126.0,
+          120.7,
+          126.2
+        ],
+        "median_ms": 126.0,
+        "top": [
+          [
+            "mt7530_setup",
+            2192,
+            "symbol"
+          ]
+        ]
+      },
+      {
+        "test": "embedding",
+        "ms": [
+          408.8,
+          312.0,
+          308.2
+        ],
+        "median_ms": 312.0,
+        "top": [
+          [
+            "mv643xx_eth_tx_timeout",
+            2600,
+            "vector"
+          ],
+          [
+            "pxa168_eth_tx_timeout",
+            745,
+            "vector"
+          ],
+          [
+            "sh_eth_tx_timeout",
+            2455,
+            "vector"
+          ]
+        ]
+      },
+      {
+        "test": "log-to-callback-path",
+        "ms": [
+          271.5,
+          270.3,
+          269.9
+        ],
+        "median_ms": 270.3
+      }
+    ],
+    "tree_files": 92262,
+    "files": 57013,
+    "bytes": 1218662172,
+    "functions": 654721,
+    "call_sites": 3886941,
+    "initializers": 599702,
+    "literals": 562217,
+    "files_with_parse_errors": 7498,
+    "dimensions": 384,
+    "index_bytes": 762068992,
+    "path": [
+      {
+        "caller": "mt7530_probe",
+        "callee": "dsa_register_switch",
+        "path": "drivers/net/dsa/mt7530-mdio.c",
+        "line": 217,
+        "kind": "clang_direct",
+        "declaration_line": 1347,
+        "declaration_path": "include/net/dsa.h"
+      },
+      {
+        "caller": "dsa_register_switch",
+        "callee": "dsa_switch_probe",
+        "path": "net/dsa/dsa.c",
+        "line": 1544,
+        "kind": "clang_direct",
+        "declaration_line": 1497,
+        "declaration_path": "net/dsa/dsa.c"
+      },
+      {
+        "caller": "dsa_switch_probe",
+        "callee": "dsa_tree_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 1530,
+        "kind": "clang_direct",
+        "declaration_line": 870,
+        "declaration_path": "net/dsa/dsa.c"
+      },
+      {
+        "caller": "dsa_tree_setup",
+        "callee": "dsa_tree_setup_switches",
+        "path": "net/dsa/dsa.c",
+        "line": 889,
+        "kind": "clang_direct",
+        "declaration_line": 780,
+        "declaration_path": "net/dsa/dsa.c"
+      },
+      {
+        "caller": "dsa_tree_setup_switches",
+        "callee": "dsa_switch_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 786,
+        "kind": "clang_direct",
+        "declaration_line": 627,
+        "declaration_path": "net/dsa/dsa.c"
+      },
+      {
+        "caller": "dsa_switch_setup",
+        "callee": "mt753x_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 652,
+        "kind": "typed_callback_candidate",
+        "member": "setup",
+        "owner": "dsa_switch_ops",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3113
+      },
+      {
+        "caller": "mt753x_setup",
+        "callee": "mt7530_setup",
+        "path": "drivers/net/dsa/mt7530.c",
+        "line": 3039,
+        "kind": "typed_callback_candidate",
+        "member": "sw_setup",
+        "owner": "mt753x_info",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3152
+      }
+    ],
+    "model_requests": 0
+  },
+  "linux_graph": {
+    "direct": [
+      {
+        "caller": "mt7530_probe",
+        "callee": "dsa_register_switch",
+        "path": "drivers/net/dsa/mt7530-mdio.c",
+        "line": 217,
+        "kind": "clang_direct",
+        "declaration_line": 1347,
+        "declaration_path": "include/net/dsa.h",
+        "depth": 5
+      },
+      {
+        "caller": "dsa_register_switch",
+        "callee": "dsa_switch_probe",
+        "path": "net/dsa/dsa.c",
+        "line": 1544,
+        "kind": "clang_direct",
+        "declaration_line": 1497,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 4
+      },
+      {
+        "caller": "dsa_switch_probe",
+        "callee": "dsa_tree_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 1530,
+        "kind": "clang_direct",
+        "declaration_line": 870,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 3
+      },
+      {
+        "caller": "dsa_tree_setup",
+        "callee": "dsa_tree_setup_switches",
+        "path": "net/dsa/dsa.c",
+        "line": 889,
+        "kind": "clang_direct",
+        "declaration_line": 780,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 2
+      },
+      {
+        "caller": "dsa_tree_setup_switches",
+        "callee": "dsa_switch_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 786,
+        "kind": "clang_direct",
+        "declaration_line": 627,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 1
+      }
+    ],
+    "chain": [
+      {
+        "caller": "mt7530_probe",
+        "callee": "dsa_register_switch",
+        "path": "drivers/net/dsa/mt7530-mdio.c",
+        "line": 217,
+        "kind": "clang_direct",
+        "declaration_line": 1347,
+        "declaration_path": "include/net/dsa.h",
+        "depth": 7
+      },
+      {
+        "caller": "dsa_register_switch",
+        "callee": "dsa_switch_probe",
+        "path": "net/dsa/dsa.c",
+        "line": 1544,
+        "kind": "clang_direct",
+        "declaration_line": 1497,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 6
+      },
+      {
+        "caller": "dsa_switch_probe",
+        "callee": "dsa_tree_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 1530,
+        "kind": "clang_direct",
+        "declaration_line": 870,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 5
+      },
+      {
+        "caller": "dsa_tree_setup",
+        "callee": "dsa_tree_setup_switches",
+        "path": "net/dsa/dsa.c",
+        "line": 889,
+        "kind": "clang_direct",
+        "declaration_line": 780,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 4
+      },
+      {
+        "caller": "dsa_tree_setup_switches",
+        "callee": "dsa_switch_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 786,
+        "kind": "clang_direct",
+        "declaration_line": 627,
+        "declaration_path": "net/dsa/dsa.c",
+        "depth": 3
+      },
+      {
+        "caller": "dsa_switch_setup",
+        "callee": "mt753x_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 652,
+        "kind": "typed_callback_candidate",
+        "member": "setup",
+        "owner": "dsa_switch_ops",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3113,
+        "depth": 2
+      },
+      {
+        "caller": "mt753x_setup",
+        "callee": "mt7530_setup",
+        "path": "drivers/net/dsa/mt7530.c",
+        "line": 3039,
+        "kind": "typed_callback_candidate",
+        "member": "sw_setup",
+        "owner": "mt753x_info",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3152,
+        "depth": 1
+      }
+    ],
+    "macro": {
+      "model_requests": 0,
+      "roots": [
+        {
+          "symbol": "__sys_socket",
+          "path": "net/socket.c",
+          "line": 1703,
+          "end": 1718,
+          "file_recovered": true
+        }
+      ],
+      "direction": "callers",
+      "status": "STATIC_PATH",
+      "edges": [
+        {
+          "caller": "__x64_sys_socket",
+          "callee": "__se_sys_socket",
+          "path": "net/socket.c",
+          "line": 1720,
+          "kind": "clang_direct",
+          "declaration_line": 1720,
+          "declaration_path": "net/socket.c",
+          "depth": 3,
+          "peer": {
+            "symbol": "__x64_sys_socket",
+            "path": "net/socket.c",
+            "line": 1720,
+            "end": 1720,
+            "file_recovered": true
+          }
+        },
+        {
+          "caller": "__se_sys_socket",
+          "callee": "__do_sys_socket",
+          "path": "net/socket.c",
+          "line": 1720,
+          "kind": "clang_direct",
+          "declaration_line": 1720,
+          "declaration_path": "net/socket.c",
+          "depth": 2,
+          "peer": {
+            "symbol": "__se_sys_socket",
+            "path": "net/socket.c",
+            "line": 1720,
+            "end": 1720,
+            "file_recovered": true
+          }
+        },
+        {
+          "caller": "__do_sys_socket",
+          "callee": "__sys_socket",
+          "path": "net/socket.c",
+          "line": 1722,
+          "kind": "clang_direct",
+          "declaration_line": 1703,
+          "declaration_path": "net/socket.c",
+          "depth": 1,
+          "peer": {
+            "symbol": "__do_sys_socket",
+            "path": "net/socket.c",
+            "line": 1720,
+            "end": 1723,
+            "file_recovered": true
+          }
+        }
+      ],
+      "truncated": false
+    },
+    "model_requests": 0
+  },
+  "network": {
+    "tree_files": 98910,
+    "files": 57965,
+    "bytes": 1225308457,
+    "functions": 655134,
+    "call_sites": 3966880,
+    "initializers": 608056,
+    "literals": 574707,
+    "files_with_parse_errors": 7607,
+    "excluded_lines": 267839,
+    "unknown_conditions": 47901,
+    "decided_conditions": 44357,
+    "normalized_macros": 282087,
+    "dimensions": 384,
+    "config": "auto",
+    "config_sha256": "7ce4adb68728b8f33ce2ac4c21b6d8d98ceef35ac2044e2d480b34f42f8c4173",
+    "clang": {
+      "version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "sha256": "e34d1c20036e46db4128487fcc927823476a9912187b12c55b3bc9000e692f09",
+      "entries": 400,
+      "rejected": 0,
+      "parsed": 400,
+      "failed": 0,
+      "headers": 2069,
+      "definitions": 24019,
+      "new_definitions": 934,
+      "direct_calls": 221639,
+      "tree_sitter_error_overlap": {
+        "clean": 400,
+        "header": 223
+      }
+    },
+    "model_requests": 0,
+    "version": "0.7.0",
+    "seconds": 284.317,
+    "index_bytes": 749658112
+  },
+  "network_graph": {
+    "model_requests": 0,
+    "roots": [
+      {
+        "symbol": "bcm_sf2_num_active_ports",
+        "path": "drivers/net/dsa/bcm_sf2.c",
+        "line": 116,
+        "end": 129,
+        "file_recovered": true
+      }
+    ],
+    "direction": "callers",
+    "status": "STATIC_PATH",
+    "edges": [
+      {
+        "caller": "bcm_sf2_port_setup",
+        "callee": "bcm_sf2_recalc_clock",
+        "path": "drivers/net/dsa/bcm_sf2.c",
+        "line": 292,
+        "kind": "clang_direct",
+        "declaration_line": 131,
+        "declaration_path": "drivers/net/dsa/bcm_sf2.c",
+        "depth": 2,
+        "peer": {
+          "symbol": "bcm_sf2_port_setup",
+          "path": "drivers/net/dsa/bcm_sf2.c",
+          "line": 280,
+          "end": 347,
+          "file_recovered": true
+        }
+      },
+      {
+        "caller": "bcm_sf2_recalc_clock",
+        "callee": "bcm_sf2_num_active_ports",
+        "path": "drivers/net/dsa/bcm_sf2.c",
+        "line": 144,
+        "kind": "clang_direct",
+        "declaration_line": 116,
+        "declaration_path": "drivers/net/dsa/bcm_sf2.c",
+        "depth": 1,
+        "peer": {
+          "symbol": "bcm_sf2_recalc_clock",
+          "path": "drivers/net/dsa/bcm_sf2.c",
+          "line": 131,
+          "end": 156,
+          "file_recovered": true
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "network_no_object": [
+    "drivers/net/ethernet/8390/lib8390.c",
+    "drivers/net/ethernet/amd/ariadne.c",
+    "drivers/net/ethernet/apple/macmace.c",
+    "drivers/net/ethernet/ibm/ehea/ehea_main.c",
+    "drivers/net/ethernet/ibm/emac/mal.c",
+    "drivers/net/ethernet/ibm/ibmveth.c",
+    "drivers/net/ethernet/sun/sunvnet_common.c",
+    "net/netfilter/nf_conntrack_bpf.c",
+    "net/netfilter/nf_conntrack_h323_types.c",
+    "net/netfilter/nf_nat_bpf.c"
+  ],
+  "openwrt": {
+    "tree_files": 9900,
+    "files": 701,
+    "bytes": 10680794,
+    "functions": 6277,
+    "call_sites": 34982,
+    "initializers": 3530,
+    "literals": 5529,
+    "files_with_parse_errors": 82,
+    "excluded_lines": 5626,
+    "unknown_conditions": 1238,
+    "decided_conditions": 420,
+    "normalized_macros": 889,
+    "dimensions": 384,
+    "config": "auto",
+    "config_sha256": "297ebd9ee3c4bed6c7c96cd97fd29b37c1c65edac1ebbb76df8273e764e6991f",
+    "clang": {
+      "version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "sha256": "4a8a90dd207610ef356b6527a733eb6d69285dfce9c1ba1862b3fda43ace2b8e",
+      "entries": 13,
+      "rejected": 0,
+      "parsed": 13,
+      "failed": 0,
+      "headers": 12,
+      "definitions": 364,
+      "new_definitions": 5,
+      "direct_calls": 2132,
+      "tree_sitter_error_overlap": {
+        "clean": 6,
+        "header": 1
+      }
+    },
+    "model_requests": 0,
+    "version": "0.7.0",
+    "seconds": 2.415,
+    "index_bytes": 6524928
+  },
+  "openwrt_graph": {
+    "direct": [
+      {
+        "caller": "mt7530_apply_config",
+        "callee": "mt7530_write_vlan_entry",
+        "path": "target/linux/ramips/files/drivers/net/ethernet/ralink/mt7530.c",
+        "line": 650,
+        "kind": "clang_direct",
+        "declaration_line": 552,
+        "declaration_path": "target/linux/ramips/files/drivers/net/ethernet/ralink/mt7530.c",
+        "depth": 2
+      },
+      {
+        "caller": "mt7530_write_vlan_entry",
+        "callee": "mt7530_vtcr",
+        "path": "target/linux/ramips/files/drivers/net/ethernet/ralink/mt7530.c",
+        "line": 588,
+        "kind": "clang_direct",
+        "declaration_line": 325,
+        "declaration_path": "target/linux/ramips/files/drivers/net/ethernet/ralink/mt7530.c",
+        "depth": 1
+      }
+    ],
+    "chain": [
+      {
+        "caller": "fe_probe",
+        "callee": "fe_max_frag_size",
+        "path": "target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_eth_soc.c",
+        "line": 1612,
+        "kind": "clang_direct",
+        "declaration_line": 182,
+        "declaration_path": "target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_eth_soc.c",
+        "depth": 1
+      }
+    ],
+    "macro": {
+      "model_requests": 0,
+      "roots": [
+        {
+          "symbol": "fe_driver_init",
+          "path": "target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_eth_soc.c",
+          "line": 1664,
+          "end": 1664,
+          "file_recovered": false
+        }
+      ],
+      "direction": "callers",
+      "status": "STATIC_CANDIDATES",
+      "edges": [],
+      "truncated": false
+    },
+    "model_requests": 0
+  },
+  "openwrt_replay": {
+    "files": 701,
+    "model_requests": 0,
+    "tests": [
+      {
+        "args": [
+          "trace",
+          "--query",
+          "failed to read switch phandle"
+        ],
+        "median_ms": 161.0
+      },
+      {
+        "args": [
+          "trace",
+          "--query",
+          "mt7530: vtcr timeout"
+        ],
+        "median_ms": 164.7
+      },
+      {
+        "args": [
+          "graph",
+          "--from",
+          "fe_probe",
+          "--symbol",
+          "fe_max_frag_size"
+        ],
+        "median_ms": 442.1
+      },
+      {
+        "args": [
+          "graph",
+          "--from",
+          "mt7530_apply_config",
+          "--symbol",
+          "mt7530_vtcr"
+        ],
+        "median_ms": 318.2
+      }
+    ]
+  }
+}
