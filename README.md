@@ -1,6 +1,6 @@
-# Neo Framework 0.5.0
+# Neo Framework 0.6.0
 
-[Download ZIP](https://github.com/Hamafet/neo-framework/archive/refs/heads/main.zip) · [VS Code extension](./neo-framework-0.5.0.vsix) · [Kết quả BSP](./BENCHMARK.md) · [Điều khoản](./LICENSE.txt)
+[Download ZIP](https://github.com/Hamafet/neo-framework/archive/refs/heads/main.zip) · [VS Code extension](./neo-framework-0.6.0.vsix) · [Kết quả BSP](./BENCHMARK.md) · [Điều khoản](./LICENSE.txt)
 
 Dùng trên máy phát triển Ubuntu 24.04 x86-64 hoặc WSL2. Cần Git, xz, /usr/bin/python3.12 và libpython3.12.so.1.0. Core được phân phối dạng binary. Không cài trực tiếp lên router.
 
@@ -14,9 +14,26 @@ NEO="$HOME/.local/opt/neo-framework/neo"
 "$NEO" --version
 ```
 
-Hoặc tải ZIP, giải nén và chạy từ bước bash install.sh. Trình cài kiểm tra SHA-256 của cả tar.xz và VSIX, không ghi đè bản cũ. Nếu đã có bản cũ, giải nén neo-framework-0.5.0-linux-x86_64.tar.xz vào thư mục mới và đặt neoFramework.binary tới đường dẫn Linux tuyệt đối của neo. Hãy giữ nguyên thư mục. Ví dụ dùng NEO bên dưới giả định cài mặc định.
+Hoặc tải ZIP, giải nén và chạy từ bước bash install.sh. Trình cài kiểm tra SHA-256 của cả tar.xz và VSIX, không ghi đè bản cũ. Nếu đã có bản cũ, giải nén neo-framework-0.6.0-linux-x86_64.tar.xz vào thư mục mới và đặt neoFramework.binary tới đường dẫn Linux tuyệt đối của neo. Hãy giữ nguyên thư mục. Ví dụ dùng NEO bên dưới giả định cài mặc định.
 
-## 0.5.0 • Trace toàn cây kernel
+## 0.6.0 • Cấu hình kernel và macro
+
+Sau khi nâng cấp từ 0.5, chạy lại neo index tại thư mục gốc mã nguồn trước khi dùng CLI, MCP hoặc VS Code. Neo tự đọc .config nếu có. Chỉ dùng cấu hình Kconfig hoàn chỉnh vì khóa CONFIG_ vắng mặt được coi là tắt. Khi build ngoài cây nguồn, chọn cấu hình từ thư mục build. Sau khi đổi .config, xây lại index với cùng tùy chọn. CLI từ chối dùng chỉ mục khi SHA-256 cấu hình đã thay đổi. Chỉ giữ một index hoạt động cho mỗi root trong mỗi NEO_INDEX_HOME.
+
+```bash
+"$NEO" index --config /path/to/build/.config --jobs 10
+"$NEO" index --verify
+"$NEO" index --diagnostics > /tmp/neo-recovery.json
+"$NEO" graph --from mt7530_probe --symbol mt7530_setup --depth 12 --cpp-root /path/to/build
+```
+
+- `--config none` bỏ qua .config. Biểu thức không xác định giữ các nhánh khả dĩ. Dùng riêng .config firmware khi lập chỉ mục OpenWrt và .config kernel khi lập chỉ mục cây Linux đã áp patch. Không dùng fragment target/linux thay cho .config đầy đủ.
+- Hỗ trợ ifdef, ifndef, if, elif, else, endif, defined, IS_BUILTIN, IS_MODULE, IS_ENABLED, !, &&, || và so sánh số nguyên thông dụng. Giá trị m tạo CONFIG_*_MODULE. Chuỗi và số vượt miền int64 chỉ được biểu diễn như cờ bật. Chưa mô phỏng toàn bộ CPP, header include, định nghĩa cục bộ trong điều kiện, cờ dịch riêng, IS_REACHABLE hay chọn tệp theo Makefile.
+- Chuẩn hóa một số annotation, vòng lặp và khai báo macro trước khi tạo AST. Khai báo macro cấp tệp có thể được coi là khai báo mờ, không sinh hàm từ thân macro. Giữ số dòng. macro_candidate là suy luận từ alias hoặc wrapper đơn giản trước điểm gọi trong cùng tệp. Hỗ trợ thêm dạng (*ops->method)(). Kiểm tra các trường excluded, unknown, decided và normalized trong diagnostics của tệp còn lỗi.
+- Tùy chọn --cpp-root chỉ đọc đầu ra .i có sẵn trong thư mục build tin cậy, tối đa 256 MiB cho truy vấn. Neo không tự chạy make. token_at_line cho biết có tên tại dòng tương ứng theo line marker. not_observed là không thấy token ở dòng đó. unavailable là thiếu bằng chứng. Kiểm tra độ mới, đúng source và config của .i trước khi dùng. Các kết quả này không xác nhận cạnh gọi khi chạy.
+- [Báo cáo 0.6.0](./benchmark06.json) có số liệu đối chiếu, thời gian và đường gọi. Phân tích offline dùng 0 lượt gọi model.
+
+## Trace toàn cây kernel
 
 Lập chỉ mục một lần tại gốc source Linux. Nên đặt cây kernel trong filesystem Linux của WSL. Ổ Windows qua /mnt có thể chậm hơn. Cần libsqlite3.so.0, libstdc++.so.6 và khoảng 2 GiB trống cho chỉ mục, bản tạm và lần xây lại. Không cần Ollama, Copilot, compiler, tài khoản hoặc kết nối mạng.
 
@@ -37,8 +54,8 @@ cd /path/to/linux
 - **Vector** dùng embedding 384 chiều tính bằng feature hashing có dấu trên tên hàm, tệp, ký hiệu gọi, chuỗi log, trigram và một số từ đồng nghĩa BSP tiếng Anh. Chuẩn hóa và lượng tử hóa int8. Xếp hạng cosine cục bộ. Không dùng mạng neural hoặc dịch vụ embedding. Điểm cosine là tương đồng đặc trưng, không phải xác suất đúng.
 - **Hybrid** ưu tiên symbol và chuỗi log, hỗ trợ một số mẫu định dạng printf, xếp hạng bằng vector và tên chip, tìm vector khi không khớp chuỗi. --mode literal bỏ bước vector. --mode scan dùng bộ quét 0.4, phù hợp nếu cần tìm cả DTS, Rust hoặc C++. Mặc định auto dùng chỉ mục khi có.
 - **Call graph** hỗ trợ đường gọi tĩnh, gọi ngược, gọi xuôi và callback qua kiểu struct. --file đường/dẫn/tương/đối.c chọn định nghĩa trùng tên. --depth từ 1 đến 16. Đồ thị có giới hạn số nút, cạnh và ứng viên. Kiểm tra truncated, path_truncated và file_recovered. NO_PATH chỉ có nghĩa chưa tìm được trong phạm vi đã xét.
-- **Độ mới** chạy index --verify sau khi đổi nhánh, rồi index để xây lại. Xác minh dựa vào thời gian sửa và kích thước, không hash từng tệp. Lúc truy vấn chỉ kiểm tra tệp liên quan. Không chỉnh source trong khi lập chỉ mục. Chỉ mục SQLite lưu tên, cấu trúc và chuỗi từ source, không đưa lên Git. Thư mục riêng mặc định ~/.cache/neo-framework/index-v5. Có thể đặt NEO_INDEX_HOME tuyệt đối quyền 0700, dùng đồng nhất ở CLI, VS Code và MCP.
-- **Giới hạn** parser phân tích source trước khi chạy preprocessor, không chọn .config và không suy ra mọi macro, con trỏ hàm, alias hoặc callback gán lúc chạy. Các đường gọi là ứng viên để đối chiếu với DTB, config và runtime trace.
+- **Độ mới** chạy index --verify sau khi đổi nhánh, rồi index để xây lại. Xác minh dựa vào thời gian sửa và kích thước, không hash từng tệp. Lúc truy vấn chỉ kiểm tra tệp liên quan. Không chỉnh source trong khi lập chỉ mục. Chỉ mục SQLite lưu tên, cấu trúc và chuỗi từ source, không đưa lên Git. Thư mục riêng mặc định ~/.cache/neo-framework/index-v6. Có thể đặt NEO_INDEX_HOME tuyệt đối quyền 0700, dùng đồng nhất ở CLI, VS Code và MCP.
+- **Giới hạn** bộ xử lý điều kiện chỉ hỗ trợ một phần CPP và không suy ra mọi macro, con trỏ hàm, alias hoặc callback gán lúc chạy. Các đường gọi là ứng viên để đối chiếu với DTB, config và runtime trace.
 
 Trong VS Code, mở thư mục kernel và chọn **Neo: Build C AST and Vector Index**. Chọn tên hàm, sau đó chọn **Show Callers**, **Show Callees** hoặc **Find Call Path to Selected Function**. Chọn kết quả để nhảy tới điểm gọi. **Search Code by Vector** nhận cụm từ tiếng Anh. Chạy **Verify Index Freshness** để kiểm tra chỉ mục.
 
@@ -47,7 +64,7 @@ MCP thêm neo_graph, nhận symbol và tùy chọn origin, depth, direction. MCP
 
 ## Khi hết quota Copilot
 
-Trong VS Code chọn Extensions → Install from VSIX và mở neo-framework-0.5.0.vsix. Với Remote WSL hãy cài vào WSL. Với VS Code Windows cục bộ, dùng thư mục trên ổ đĩa Windows và WSL Ubuntu-24.04. Cấu hình khác có thể đặt neoFramework.distribution. Mở workspace tin cậy, nhấn Ctrl+Shift+P và tìm Neo.
+Trong VS Code chọn Extensions → Install from VSIX và mở neo-framework-0.6.0.vsix. Với Remote WSL hãy cài vào WSL. Với VS Code Windows cục bộ, dùng thư mục trên ổ đĩa Windows và WSL Ubuntu-24.04. Cấu hình khác có thể đặt neoFramework.distribution. Mở workspace tin cậy, nhấn Ctrl+Shift+P và tìm Neo.
 
 - **Check Neo Installation** hiển thị phiên bản.
 - **Run Boot Skill (Offline)** đọc log đang mở. **Analyze Active Log** chạy quy tắc BSP.

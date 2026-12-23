@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-archive=neo-framework-0.5.0-linux-x86_64.tar.xz
+archive=neo-framework-0.6.0-linux-x86_64.tar.xz
 [[ "$(uname -sm)" = 'Linux x86_64' && -x /usr/bin/python3.12 ]] || { echo 'Use Ubuntu 24.04 x86-64 with Python 3.12.' >&2; exit 2; }
 sha256sum --check SHA256SUMS
 parent="$HOME/.local/opt"
@@ -17,4 +17,4 @@ tar -xJf "$archive" -C "$tmp"
 mv -Tn "$tmp/neo-framework" "$dest"
 rmdir "$tmp"
 echo "Installed $dest/neo"
-echo "VS Code: Extensions > Install from VSIX > neo-framework-0.5.0.vsix"
+echo "VS Code: Extensions > Install from VSIX > neo-framework-0.6.0.vsix"

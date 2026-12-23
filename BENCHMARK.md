@@ -1,3 +1,18 @@
+# Neo Framework 0.6.0 • Linux và OpenWrt
+
+[JSON kết quả](./benchmark06.json) · [Linux 6.6](https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz) · [OpenWrt 24.10.0](https://github.com/openwrt/openwrt/tree/v24.10.0)
+
+| Cây nguồn | Tệp .c/.h | Tệp lỗi AST 0.5 → 0.6 | Hết báo lỗi, không loại dòng theo điều kiện | Hết báo lỗi, có loại dòng | Lỗi mới |
+|---|---:|---:|---:|---:|---:|
+| Linux 6.6 x86_64 defconfig + DSA MT7530 | 56.929 | 20.483 → 7.493 | 9.700 | 3.290 | 0 |
+| OpenWrt RAMIPS MT7621 Xiaomi Mi Router 4A Gigabit | 701 | 181 → 82 | 62 | 37 | 0 |
+
+So sánh theo đường dẫn trên cùng tập C/header. Chỉ số là số tệp Tree-sitter còn báo lỗi sau chuẩn hóa. Chuẩn hóa có thể làm mất chi tiết macro. Hết báo lỗi không đảm bảo AST chính xác. Vẫn lập chỉ mục cả những driver không được build. Cây OpenWrt sau make defconfig gồm mã có sẵn và tệp sinh ra, chưa tải toàn bộ feeds, toolchain và kernel vendor. Chưa build firmware hoặc boot router.
+
+- Linux dùng 10 worker trên WSL2, 55,797 giây và 715.255.808 byte. Mỗi ca truy vấn lặp ba lần. Sáu ca Linux và bốn ca OpenWrt đều qua, 0 lượt gọi model. OpenWrt kiểm tra fe_probe, mt7530_vtcr và đường gọi qua mt7530_write_vlan_entry.
+- Đối chiếu gcc -E với include/linux/kconfig.h cho 12 điều kiện nhân 3 trạng thái n/m/y. Kbuild biên dịch các object và xuất .i cho drivers/net/dsa/mt7530-mdio, drivers/net/dsa/mt7530 và net/dsa/dsa với cùng .config Linux. Xác nhận token theo số dòng tại 7 điểm gọi và 2 gán callback.
+- Để lặp lại, dùng scripts/config bật NET_DSA, NET_DSA_MT7530, NET_DSA_MT7530_MDIO, NET_DSA_TAG_MTK, BRIDGE, VLAN_8021Q, NET_SWITCHDEV sau defconfig, rồi olddefconfig. Với OpenWrt, chọn TARGET_ramips, TARGET_ramips_mt7621 và TARGET_ramips_mt7621_DEVICE_xiaomi_mi-router-4a-gigabit trước make defconfig. Chạy neo index ở từng root. Dùng python3 với plugins/bench_kernel66.py, plugins/check_gcc.py tại gốc Linux và plugins/bench_openwrt.py tại gốc OpenWrt. Các bảng phía dưới là lịch sử của bản cũ.
+
 # Neo Framework 0.5.0 • Linux 6.6
 
 [Chỉ số và từng cạnh của đường gọi](./kernel-6.6.json) · [Mã nguồn kernel tham chiếu](https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz)

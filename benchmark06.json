@@ -1,0 +1,432 @@
+{
+  "linux": {
+    "tree_files": 81704,
+    "files": 56929,
+    "bytes": 1217759763,
+    "functions": 649903,
+    "call_sites": 3836409,
+    "initializers": 599642,
+    "literals": 562093,
+    "files_with_parse_errors": 7493,
+    "excluded_lines": 611774,
+    "unknown_conditions": 46006,
+    "decided_conditions": 44346,
+    "normalized_macros": 276750,
+    "dimensions": 384,
+    "config": "auto",
+    "config_sha256": "a7d26015ae009d84050666b3b88a1ad87ef96b07997e6f979619b14adaa8436a",
+    "model_requests": 0,
+    "version": "0.6.0",
+    "seconds": 55.797,
+    "index_bytes": 715255808
+  },
+  "linux_replay": {
+    "verify_ms": 14190.3,
+    "measurements": [
+      {
+        "test": "probe",
+        "ms": [
+          279.2,
+          277.6,
+          272.0
+        ],
+        "median_ms": 277.6,
+        "top": [
+          [
+            "mt7621_pcie_probe",
+            502,
+            "literal"
+          ],
+          [
+            "xilinx_pcie_probe",
+            586,
+            "literal"
+          ],
+          [
+            "altera_pcie_probe",
+            785,
+            "literal"
+          ]
+        ]
+      },
+      {
+        "test": "pci",
+        "ms": [
+          422.3,
+          420.1,
+          426.9
+        ],
+        "median_ms": 422.3,
+        "top": [
+          [
+            "pci_assign_resource",
+            356,
+            "format_candidate"
+          ]
+        ]
+      },
+      {
+        "test": "link-down",
+        "ms": [
+          288.6,
+          311.0,
+          323.0
+        ],
+        "median_ms": 311.0,
+        "top": [
+          [
+            "phylink_link_down",
+            1408,
+            "literal"
+          ],
+          [
+            "skge_link_down",
+            1078,
+            "literal"
+          ],
+          [
+            "sky2_link_down",
+            2220,
+            "literal"
+          ]
+        ]
+      },
+      {
+        "test": "symbol",
+        "ms": [
+          144.4,
+          150.6,
+          149.5
+        ],
+        "median_ms": 149.5,
+        "top": [
+          [
+            "mt7530_setup",
+            2192,
+            "symbol"
+          ]
+        ]
+      },
+      {
+        "test": "embedding",
+        "ms": [
+          396.3,
+          407.3,
+          394.5
+        ],
+        "median_ms": 396.3,
+        "top": [
+          [
+            "mv643xx_eth_tx_timeout",
+            2600,
+            "vector"
+          ],
+          [
+            "pxa168_eth_tx_timeout",
+            745,
+            "vector"
+          ],
+          [
+            "sh_eth_tx_timeout",
+            2455,
+            "vector"
+          ]
+        ]
+      },
+      {
+        "test": "log-to-callback-path",
+        "ms": [
+          338.2,
+          371.7,
+          376.5
+        ],
+        "median_ms": 371.7
+      }
+    ],
+    "tree_files": 81704,
+    "files": 56929,
+    "bytes": 1217759763,
+    "functions": 649903,
+    "call_sites": 3836409,
+    "initializers": 599642,
+    "literals": 562093,
+    "files_with_parse_errors": 7493,
+    "dimensions": 384,
+    "index_bytes": 715255808,
+    "path": [
+      {
+        "caller": "mt7530_probe",
+        "callee": "dsa_register_switch",
+        "path": "drivers/net/dsa/mt7530-mdio.c",
+        "line": 217,
+        "kind": "direct_candidate"
+      },
+      {
+        "caller": "dsa_register_switch",
+        "callee": "dsa_switch_probe",
+        "path": "net/dsa/dsa.c",
+        "line": 1544,
+        "kind": "direct_candidate"
+      },
+      {
+        "caller": "dsa_switch_probe",
+        "callee": "dsa_tree_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 1530,
+        "kind": "direct_candidate"
+      },
+      {
+        "caller": "dsa_tree_setup",
+        "callee": "dsa_tree_setup_switches",
+        "path": "net/dsa/dsa.c",
+        "line": 889,
+        "kind": "direct_candidate"
+      },
+      {
+        "caller": "dsa_tree_setup_switches",
+        "callee": "dsa_switch_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 786,
+        "kind": "direct_candidate"
+      },
+      {
+        "caller": "dsa_switch_setup",
+        "callee": "mt753x_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 652,
+        "kind": "typed_callback_candidate",
+        "member": "setup",
+        "owner": "dsa_switch_ops",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3113
+      },
+      {
+        "caller": "mt753x_setup",
+        "callee": "mt7530_setup",
+        "path": "drivers/net/dsa/mt7530.c",
+        "line": 3039,
+        "kind": "typed_callback_candidate",
+        "member": "sw_setup",
+        "owner": "mt753x_info",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3152
+      }
+    ],
+    "model_requests": 0
+  },
+  "cpp": {
+    "model_requests": 0,
+    "roots": [
+      {
+        "symbol": "mt7530_setup",
+        "path": "drivers/net/dsa/mt7530.c",
+        "line": 2192,
+        "end": 2388,
+        "file_recovered": true
+      }
+    ],
+    "direction": "callers",
+    "status": "STATIC_PATH",
+    "edges": [
+      {
+        "caller": "mt7530_probe",
+        "callee": "dsa_register_switch",
+        "path": "drivers/net/dsa/mt7530-mdio.c",
+        "line": 217,
+        "kind": "direct_candidate",
+        "depth": 7,
+        "peer": {
+          "symbol": "mt7530_probe",
+          "path": "drivers/net/dsa/mt7530-mdio.c",
+          "line": 144,
+          "end": 218,
+          "file_recovered": false
+        },
+        "cpp_call": "token_at_line"
+      },
+      {
+        "caller": "dsa_register_switch",
+        "callee": "dsa_switch_probe",
+        "path": "net/dsa/dsa.c",
+        "line": 1544,
+        "kind": "direct_candidate",
+        "depth": 6,
+        "peer": {
+          "symbol": "dsa_register_switch",
+          "path": "net/dsa/dsa.c",
+          "line": 1539,
+          "end": 1549,
+          "file_recovered": true
+        },
+        "cpp_call": "token_at_line"
+      },
+      {
+        "caller": "dsa_switch_probe",
+        "callee": "dsa_tree_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 1530,
+        "kind": "direct_candidate",
+        "depth": 5,
+        "peer": {
+          "symbol": "dsa_switch_probe",
+          "path": "net/dsa/dsa.c",
+          "line": 1497,
+          "end": 1537,
+          "file_recovered": true
+        },
+        "cpp_call": "token_at_line"
+      },
+      {
+        "caller": "dsa_tree_setup",
+        "callee": "dsa_tree_setup_switches",
+        "path": "net/dsa/dsa.c",
+        "line": 889,
+        "kind": "direct_candidate",
+        "depth": 4,
+        "peer": {
+          "symbol": "dsa_tree_setup",
+          "path": "net/dsa/dsa.c",
+          "line": 870,
+          "end": 921,
+          "file_recovered": true
+        },
+        "cpp_call": "token_at_line"
+      },
+      {
+        "caller": "dsa_tree_setup_switches",
+        "callee": "dsa_switch_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 786,
+        "kind": "direct_candidate",
+        "depth": 3,
+        "peer": {
+          "symbol": "dsa_tree_setup_switches",
+          "path": "net/dsa/dsa.c",
+          "line": 780,
+          "end": 794,
+          "file_recovered": true
+        },
+        "cpp_call": "token_at_line"
+      },
+      {
+        "caller": "dsa_switch_setup",
+        "callee": "mt753x_setup",
+        "path": "net/dsa/dsa.c",
+        "line": 652,
+        "kind": "typed_callback_candidate",
+        "member": "setup",
+        "owner": "dsa_switch_ops",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3113,
+        "depth": 2,
+        "peer": {
+          "symbol": "dsa_switch_setup",
+          "path": "net/dsa/dsa.c",
+          "line": 627,
+          "end": 693,
+          "file_recovered": true
+        },
+        "cpp_call": "token_at_line",
+        "cpp_binding": "token_at_line"
+      },
+      {
+        "caller": "mt753x_setup",
+        "callee": "mt7530_setup",
+        "path": "drivers/net/dsa/mt7530.c",
+        "line": 3039,
+        "kind": "typed_callback_candidate",
+        "member": "sw_setup",
+        "owner": "mt753x_info",
+        "binding_path": "drivers/net/dsa/mt7530.c",
+        "binding_line": 3152,
+        "depth": 1,
+        "peer": {
+          "symbol": "mt753x_setup",
+          "path": "drivers/net/dsa/mt7530.c",
+          "line": 3026,
+          "end": 3058,
+          "file_recovered": true
+        },
+        "cpp_call": "token_at_line",
+        "cpp_binding": "token_at_line"
+      }
+    ],
+    "truncated": false
+  },
+  "openwrt": {
+    "tree_files": 9882,
+    "files": 701,
+    "bytes": 10680794,
+    "functions": 6272,
+    "call_sites": 35090,
+    "initializers": 3530,
+    "literals": 5529,
+    "files_with_parse_errors": 82,
+    "excluded_lines": 5626,
+    "unknown_conditions": 1238,
+    "decided_conditions": 420,
+    "normalized_macros": 889,
+    "dimensions": 384,
+    "config": "auto",
+    "config_sha256": "297ebd9ee3c4bed6c7c96cd97fd29b37c1c65edac1ebbb76df8273e764e6991f",
+    "model_requests": 0,
+    "version": "0.6.0",
+    "seconds": 0.92,
+    "index_bytes": 6299648
+  },
+  "openwrt_replay": {
+    "files": 701,
+    "model_requests": 0,
+    "tests": [
+      {
+        "args": [
+          "trace",
+          "--query",
+          "failed to read switch phandle"
+        ],
+        "median_ms": 271.8
+      },
+      {
+        "args": [
+          "trace",
+          "--query",
+          "mt7530: vtcr timeout"
+        ],
+        "median_ms": 297.2
+      },
+      {
+        "args": [
+          "graph",
+          "--from",
+          "fe_probe",
+          "--symbol",
+          "fe_max_frag_size"
+        ],
+        "median_ms": 279.5
+      },
+      {
+        "args": [
+          "graph",
+          "--from",
+          "mt7530_apply_config",
+          "--symbol",
+          "mt7530_vtcr"
+        ],
+        "median_ms": 400.7
+      }
+    ]
+  },
+  "openwrt_baseline": {
+    "tree_files": 9882,
+    "files": 701,
+    "bytes": 10680794,
+    "functions": 6405,
+    "call_sites": 36203,
+    "initializers": 3575,
+    "literals": 5920,
+    "files_with_parse_errors": 181,
+    "dimensions": 384
+  },
+  "openwrt_archive_sha256": "1967af47b3a38dfa69451dcb3a8d189213648f0f88baac0f699d855f17413d6c",
+  "gcc_conditions": 36
+}
