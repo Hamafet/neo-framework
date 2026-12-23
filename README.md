@@ -1,24 +1,85 @@
-# Neo Framework 0.3.0 Preview 1
+# Neo Framework 0.4.0
 
-[Binary Linux x86-64](./neo-framework-0.3.0-preview.1-linux-x86_64.tar.xz) · [SHA256SUMS](./SHA256SUMS) · [Kết quả](./BENCHMARK.md) · [Điều khoản](./LICENSE.txt)
+[Download ZIP](https://github.com/Hamafet/neo-framework/archive/refs/heads/main.zip) · [VS Code extension](./neo-framework-0.4.0.vsix) · [Kết quả BSP](./BENCHMARK.md) · [Điều khoản](./LICENSE.txt)
 
-Neo Mate Turn Skill và Multi-Orchestrator cho kỹ sư Linux broadband. Hợp đồng YAML và bước kiểm tra cố định chạy không cần model. Chỉ bật Ollama khi cần phân loại triệu chứng mạng chưa giải thích được. Không tự flash board.
+Dùng trên máy phát triển Ubuntu 24.04 x86-64 hoặc WSL2. Cần Git, xz, /usr/bin/python3.12 và libpython3.12.so.1.0. Core được phân phối dạng binary. Không cài trực tiếp lên router.
 
-## Cài trên Ubuntu 24.04 x86-64 hoặc WSL2
-
-Cần Git, xz, /usr/bin/python3.12 và libpython3.12.so.1.0. Tải tệp tar.xz và SHA256SUMS cùng thư mục hoặc dùng Code → Download ZIP rồi giải nén. Chạy Bash tại thư mục chứa SHA256SUMS.
+## Cài đặt từ GitHub
 
 ```bash
-sha256sum -c SHA256SUMS &&
-DEST=$(mktemp -d "$HOME/neo-0.3.XXXXXX") &&
-tar -xJf neo-framework-0.3.0-preview.1-linux-x86_64.tar.xz -C "$DEST" &&
-NEO="$DEST/neo-framework/neo" &&
+git clone https://github.com/Hamafet/neo-framework.git
+cd neo-framework
+bash install.sh
+NEO="$HOME/.local/opt/neo-framework/neo"
 "$NEO" --version
+```
+
+Hoặc tải ZIP, giải nén và chạy từ bước bash install.sh. Trình cài kiểm tra SHA-256 của cả tar.xz và VSIX, không ghi đè bản cũ. Nếu đã có bản cũ, giải nén neo-framework-0.4.0-linux-x86_64.tar.xz vào thư mục mới và đặt neoFramework.binary tới đường dẫn Linux tuyệt đối của neo. Hãy giữ nguyên thư mục. Ví dụ dùng NEO bên dưới giả định cài mặc định.
+
+## Khi hết quota Copilot
+
+Trong VS Code chọn Extensions → Install from VSIX và mở neo-framework-0.4.0.vsix. Với Remote WSL hãy cài vào WSL. Với VS Code Windows cục bộ, dùng thư mục trên ổ đĩa Windows và WSL Ubuntu-24.04. Cấu hình khác có thể đặt neoFramework.distribution. Mở workspace tin cậy, nhấn Ctrl+Shift+P và tìm Neo.
+
+- **Check Neo Installation** hiển thị phiên bản.
+- **Run Boot Skill (Offline)** đọc log đang mở. **Analyze Active Log** chạy quy tắc BSP.
+- **Trace Selected Log or Symbol to Code** tìm các vị trí ứng viên và mở dòng được chọn. Đặt con trỏ ở dòng log hoặc bôi đen tên hàm.
+- **Run Boot Skill with Local Fallback** cho phép phân loại qua Ollama. **Explain Matches with Local AI** tạo câu hỏi chẩn đoán dựa trên đoạn code. Hai lệnh đều hỏi trước mỗi lần gửi dữ liệu.
+- **Turn Active YAML to BSP Plan** tạo tệp JSON cạnh YAML. **Check Staged Changes** chạy neo check. **Show Local Usage** tách token Git review khỏi thống kê phiên extension.
+
+Không yêu cầu tài khoản Copilot. Muốn dùng Phi-3, chạy Ollama tại 127.0.0.1:11434 trong cùng môi trường Linux và kiểm tra bằng `"$NEO" models`. Chỉ cần phi3:latest, phi3:mini hoặc phi3:3.8b. Qwen3.5:4b là tùy chọn. Tắt tính năng cloud của Ollama. Không tự tải model.
+
+## Trace log → C và RAG cục bộ
+
+Từ thư mục gốc của dự án, thay đường dẫn và số dòng bằng giá trị thực. Log .log, .txt hoặc .dmesg phải nằm trong thư mục đó. Số dòng bắt đầu từ 1.
+
+```bash
+NEO="$HOME/.local/opt/neo-framework/neo"
+"$NEO" run-log --log boot.log
+"$NEO" trace --log boot.log --line 184
+"$NEO" trace --query mt7530_setup
+# Chỉ khi được phép gửi dữ liệu cho Ollama local
+"$NEO" trace --log boot.log --line 184 --assist
+```
+
+Tìm theo chuỗi, tên hàm, từ khóa và đường dẫn. Ưu tiên khớp chính xác. Không cần embedding. Giới hạn mỗi lượt là 80.000 tệp hoặc khoảng 512 MiB. Bỏ qua symlink, tệp ẩn, một số thư mục build và tệp lớn hơn 4 MiB. Kiểm tra truncated. Thu hẹp --root nếu SDK lớn. Tên hàm suy ra từ văn bản, chưa có AST hoặc call graph. Cùng một chuỗi log có thể đến từ nhiều driver hoặc nhiều nhánh code.
+
+Mặc định tra cứu không gọi AI. Với --assist, Neo gửi từ khóa, tên hàm, ký hiệu lân cận và tối đa bốn trích đoạn ngắn cho Ollama. Chỉ dùng với source được phép. Bộ lọc bí mật không đảm bảo nhận ra mọi thông tin nhạy cảm. Phi-3 được thử trước Qwen 4B. Câu hỏi AI phải chứa ký hiệu đã tìm thấy. Nếu không xác minh được thì giữ các dòng ứng viên. Không kết luận nguyên nhân gốc hay tự sửa code.
+
+## Copilot Agent Skills
+
+Từ thư mục gốc dự án muốn sử dụng, sao chép các skill cần thiết vào .github/skills sau khi kiểm tra nội dung. Ví dụ cho toàn bộ 8 skill, không ghi đè file hiện có.
+
+```bash
+mkdir -p .github/skills
+cp -Rn "$HOME/.local/opt/neo-framework/plugins/copilot/skills/." .github/skills/
+```
+
+Trong Copilot Chat dùng /neo-bsp, /neo-trace, /neo-turn, /neo-run, /neo-orchestrate, /neo-review, /neo-fix hoặc /neo-cost. Đây là hướng dẫn cho agent, có thể yêu cầu phê duyệt lệnh terminal. /neo-fix đề xuất bản sửa qua agent. Không tự ghi firmware. Copilot có thể dùng quota và gửi ngữ cảnh lên dịch vụ của nhà cung cấp. Khi hết quota, dùng các lệnh Neo trực tiếp trong Command Palette. [Tài liệu GitHub](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills).
+
+## MCP qua stdio cho VS Code và Claude Code
+
+Dùng trong Ubuntu hoặc Remote WSL. Thêm vào cấu hình .vscode/mcp.json của dự án và thay đường dẫn cho đúng. Không ghi đè cấu hình server có sẵn.
+
+```json
+{"servers":{"neo":{"type":"stdio","command":"/home/USER/.local/opt/neo-framework/neo","args":["mcp","--root","${workspaceFolder}"]}}}
+```
+
+Với [Claude Code](https://code.claude.com/docs/en/mcp), chạy từ thư mục dự án được phép.
+
+```bash
+claude mcp add --transport stdio neo -- "$HOME/.local/opt/neo-framework/neo" mcp --root "$PWD"
+```
+
+Công cụ gồm neo_turn (xem plan boot hoặc broadband), neo_bsp, neo_run (boot), neo_trace và neo_cost (phiên MCP). Không mở cổng mạng. Chỉ dùng trong thư mục tin cậy. Thông tin trả cho client có thể gồm đường dẫn, tên hàm và phát hiện. Không cung cấp source excerpt mặc định. --share-code cho phép gửi snippet tới client. --allow-local cho phép neo_run gọi Ollama khi client đồng thời gửi assist=true. Kiểm tra chính sách nội bộ trước khi bật. MCP không cấp quota cho client.
+
+## Dùng thêm các tính năng CLI
+
+```bash
+NEO="$HOME/.local/opt/neo-framework/neo"
 cd "$(dirname "$NEO")"
 WORK=$(mktemp -d)
 ```
 
-Giữ nguyên cả thư mục đã cài. Nếu mở terminal khác, đặt lại NEO và WORK. Dùng các ví dụ dưới đây từ thư mục chứa binary.
 
 ## 1. Chạy workflow không cần token
 

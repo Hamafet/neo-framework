@@ -1,3 +1,26 @@
+# Neo Framework 0.4.0 • Linux broadband
+
+Đo trên CPU Intel Core i7-10700, WSL2 Ubuntu 24.04, Ollama 0.40.24, chỉ loopback, một model trong bộ nhớ. [Kết quả thô](./benchmark04.jsonl). Mỗi phép đo là một lượt, gồm thời gian khởi động CLI và nạp hoặc đổi model nếu có.
+
+| Tác vụ | Model | Token vào / ra | Giây |
+|---|---|---:|---:|
+| [OpenWrt #8295](https://github.com/openwrt/openwrt/issues/8295) | Không | 0 / 0 | 0,128 |
+| [OpenWrt #17320](https://github.com/openwrt/openwrt/issues/17320) | Không | 0 / 0 | 0,133 |
+| [OpenWrt #18405](https://github.com/openwrt/openwrt/issues/18405) | Phi-3, nhãn LINK | 70 / 5 | 5,224 |
+| Trace một dòng lỗi sang driver | Không | 0 / 0 | 0,103 |
+| RAG trên cùng dòng | Phi-3 | 349 / 27 | 9,761 |
+| DHCP mô phỏng | Phi-3 → Qwen 4B | 135 / 12 | 7,397 |
+
+Bốn lượt sinh nội bộ cho sáu bài. Tổng 554 token vào và 44 token ra. Không gọi API cloud, không đo điện. Không suy ra tỷ lệ tiết kiệm so với Copilot.
+
+Dùng dòng thứ 184 sau khi lọc các dòng có dấu thời gian kernel của #18405. Đối chiếu với [mt7530.c Linux v6.6](https://github.com/torvalds/linux/blob/v6.6/drivers/net/dsa/mt7530.c). Tìm được mt7530_fdb_cmd dòng 303, mt7530_setup dòng 2260, mt7531_setup dòng 2466. Tra cứu offline giới hạn trong thư mục chỉ chứa driver này. Kết quả không dự báo độ trễ toàn SDK. Bản kernel tham chiếu có thể khác kernel thiết bị. Không chạy trên router thật.
+
+Bản đầu gán nhầm vai trò các hàm. Bản cuối chỉ giữ câu hỏi chẩn đoán tham chiếu tới ký hiệu đã tra được. Lượt RAG này hỏi liệu có bằng chứng liên quan MT7530_HWTRAP, chưa xác nhận nguyên nhân lỗi. Kiểm thử hồi quy trên log đã dùng để phát triển.
+
+Đã kiểm tra 6 lệnh VS Code 1.143.1 trong hồ sơ riêng tắt AI tích hợp, gồm mở đúng dòng source, chạy YAML và đọc log từ Windows qua WSL. Đã kiểm tra 5 công cụ với MCP SDK 1.32.3 và các ca từ chối vượt quyền. Đã đọc và kiểm tra metadata 8 SKILL.md. Chưa chạy phiên Copilot Chat có tài khoản hoặc Claude Code thật.
+
+## Kết quả lưu từ các phiên bản trước
+
 # Neo Framework 0.3.0 Preview 1 • Turn Skill và MO
 
 Bản thử trên WSL2 Ubuntu 24.04 CPU i7-10700, Ollama 0.40.24 cục bộ, chỉ loopback, một model trong bộ nhớ. Chạy skill YAML đã turn trước, có bật --assist. Thời gian một lượt gồm khởi động CLI và nạp hoặc đổi model nếu cần. [Bằng chứng từng lượt](./routing.jsonl) ghi metadata và kết quả, không chứa log nguồn.

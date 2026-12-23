@@ -1,0 +1,6 @@
+{"test": "openwrt-8295", "seconds": 0.128, "status": "SKILL_ONLY", "calls": 0, "models": [], "tokens": [], "category": null}
+{"test": "openwrt-17320", "seconds": 0.133, "status": "SKILL_ONLY", "calls": 0, "models": [], "tokens": [], "category": null}
+{"test": "openwrt-18405", "seconds": 5.224, "status": "ADVISORY", "calls": 1, "models": ["phi3:latest"], "tokens": [[70, 5]], "category": "LINK"}
+{"test": "offline", "seconds": 0.103, "status": "CANDIDATES", "calls": 0, "models": [], "tokens": [], "category": null, "hits": [["drivers/net/dsa/mt7530.c", 303, "mt7530_fdb_cmd"], ["drivers/net/dsa/mt7530.c", 2260, "mt7530_setup"], ["drivers/net/dsa/mt7530.c", 2466, "mt7531_setup"]]}
+{"test": "rag", "seconds": 9.761, "status": "ADVISORY", "calls": 1, "models": ["phi3:latest"], "tokens": [[349, 27]], "category": null, "hits": [["drivers/net/dsa/mt7530.c", 303, "mt7530_fdb_cmd"], ["drivers/net/dsa/mt7530.c", 2260, "mt7530_setup"], ["drivers/net/dsa/mt7530.c", 2466, "mt7531_setup"]]}
+{"test": "dhcp", "seconds": 7.397, "status": "ADVISORY", "calls": 2, "models": ["phi3:latest", "qwen3.5:4b"], "tokens": [[75, 7], [60, 5]], "category": "DHCP"}
