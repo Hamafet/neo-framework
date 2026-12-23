@@ -1,6 +1,6 @@
-# Neo Framework 0.4.0
+# Neo Framework 0.5.0
 
-[Download ZIP](https://github.com/Hamafet/neo-framework/archive/refs/heads/main.zip) · [VS Code extension](./neo-framework-0.4.0.vsix) · [Kết quả BSP](./BENCHMARK.md) · [Điều khoản](./LICENSE.txt)
+[Download ZIP](https://github.com/Hamafet/neo-framework/archive/refs/heads/main.zip) · [VS Code extension](./neo-framework-0.5.0.vsix) · [Kết quả BSP](./BENCHMARK.md) · [Điều khoản](./LICENSE.txt)
 
 Dùng trên máy phát triển Ubuntu 24.04 x86-64 hoặc WSL2. Cần Git, xz, /usr/bin/python3.12 và libpython3.12.so.1.0. Core được phân phối dạng binary. Không cài trực tiếp lên router.
 
@@ -14,11 +14,40 @@ NEO="$HOME/.local/opt/neo-framework/neo"
 "$NEO" --version
 ```
 
-Hoặc tải ZIP, giải nén và chạy từ bước bash install.sh. Trình cài kiểm tra SHA-256 của cả tar.xz và VSIX, không ghi đè bản cũ. Nếu đã có bản cũ, giải nén neo-framework-0.4.0-linux-x86_64.tar.xz vào thư mục mới và đặt neoFramework.binary tới đường dẫn Linux tuyệt đối của neo. Hãy giữ nguyên thư mục. Ví dụ dùng NEO bên dưới giả định cài mặc định.
+Hoặc tải ZIP, giải nén và chạy từ bước bash install.sh. Trình cài kiểm tra SHA-256 của cả tar.xz và VSIX, không ghi đè bản cũ. Nếu đã có bản cũ, giải nén neo-framework-0.5.0-linux-x86_64.tar.xz vào thư mục mới và đặt neoFramework.binary tới đường dẫn Linux tuyệt đối của neo. Hãy giữ nguyên thư mục. Ví dụ dùng NEO bên dưới giả định cài mặc định.
+
+## 0.5.0 • Trace toàn cây kernel
+
+Lập chỉ mục một lần tại gốc source Linux. Nên đặt cây kernel trong filesystem Linux của WSL. Ổ Windows qua /mnt có thể chậm hơn. Cần libsqlite3.so.0, libstdc++.so.6 và khoảng 2 GiB trống cho chỉ mục, bản tạm và lần xây lại. Không cần Ollama, Copilot, compiler, tài khoản hoặc kết nối mạng.
+
+```bash
+NEO="$HOME/.local/opt/neo-framework/neo"
+cd /path/to/linux
+"$NEO" index --jobs 8
+"$NEO" index --status
+"$NEO" trace --query 'mt7530-mdio mdio-bus:1f: reset timeout' --from mt7530_probe --limit 3
+"$NEO" graph --from mt7530_probe --symbol mt7530_setup --depth 12
+"$NEO" graph --symbol mt7530_fdb_cmd --direction callers --depth 1
+"$NEO" graph --symbol mt753x_setup --direction callees --depth 1
+"$NEO" trace --mode vector --query 'ethernet transmit watchdog'
+"$NEO" index --verify
+```
+
+- **AST** dùng Tree-sitter C, lấy định nghĩa, tên hàm, phạm vi dòng, chuỗi log, điểm gọi và bảng gán callback trong .c và .h. Quét cả drivers/target. Loại liên kết tượng trưng, tên ẩn và node_modules. Giới hạn 64 MiB mỗi tệp C/header. Nếu xây lỗi, giữ bản cũ.
+- **Vector** dùng embedding 384 chiều tính bằng feature hashing có dấu trên tên hàm, tệp, ký hiệu gọi, chuỗi log, trigram và một số từ đồng nghĩa BSP tiếng Anh. Chuẩn hóa và lượng tử hóa int8. Xếp hạng cosine cục bộ. Không dùng mạng neural hoặc dịch vụ embedding. Điểm cosine là tương đồng đặc trưng, không phải xác suất đúng.
+- **Hybrid** ưu tiên symbol và chuỗi log, hỗ trợ một số mẫu định dạng printf, xếp hạng bằng vector và tên chip, tìm vector khi không khớp chuỗi. --mode literal bỏ bước vector. --mode scan dùng bộ quét 0.4, phù hợp nếu cần tìm cả DTS, Rust hoặc C++. Mặc định auto dùng chỉ mục khi có.
+- **Call graph** hỗ trợ đường gọi tĩnh, gọi ngược, gọi xuôi và callback qua kiểu struct. --file đường/dẫn/tương/đối.c chọn định nghĩa trùng tên. --depth từ 1 đến 16. Đồ thị có giới hạn số nút, cạnh và ứng viên. Kiểm tra truncated, path_truncated và file_recovered. NO_PATH chỉ có nghĩa chưa tìm được trong phạm vi đã xét.
+- **Độ mới** chạy index --verify sau khi đổi nhánh, rồi index để xây lại. Xác minh dựa vào thời gian sửa và kích thước, không hash từng tệp. Lúc truy vấn chỉ kiểm tra tệp liên quan. Không chỉnh source trong khi lập chỉ mục. Chỉ mục SQLite lưu tên, cấu trúc và chuỗi từ source, không đưa lên Git. Thư mục riêng mặc định ~/.cache/neo-framework/index-v5. Có thể đặt NEO_INDEX_HOME tuyệt đối quyền 0700, dùng đồng nhất ở CLI, VS Code và MCP.
+- **Giới hạn** parser phân tích source trước khi chạy preprocessor, không chọn .config và không suy ra mọi macro, con trỏ hàm, alias hoặc callback gán lúc chạy. Các đường gọi là ứng viên để đối chiếu với DTB, config và runtime trace.
+
+Trong VS Code, mở thư mục kernel và chọn **Neo: Build C AST and Vector Index**. Chọn tên hàm, sau đó chọn **Show Callers**, **Show Callees** hoặc **Find Call Path to Selected Function**. Chọn kết quả để nhảy tới điểm gọi. **Search Code by Vector** nhận cụm từ tiếng Anh. Chạy **Verify Index Freshness** để kiểm tra chỉ mục.
+
+MCP thêm neo_graph, nhận symbol và tùy chọn origin, depth, direction. MCP chỉ đọc chỉ mục có sẵn, không tạo chỉ mục. Hãy chạy neo index trong cùng thư mục và cùng tài khoản Linux trước. Các Copilot skill /neo-index và /neo-graph cũng có trong gói.
+
 
 ## Khi hết quota Copilot
 
-Trong VS Code chọn Extensions → Install from VSIX và mở neo-framework-0.4.0.vsix. Với Remote WSL hãy cài vào WSL. Với VS Code Windows cục bộ, dùng thư mục trên ổ đĩa Windows và WSL Ubuntu-24.04. Cấu hình khác có thể đặt neoFramework.distribution. Mở workspace tin cậy, nhấn Ctrl+Shift+P và tìm Neo.
+Trong VS Code chọn Extensions → Install from VSIX và mở neo-framework-0.5.0.vsix. Với Remote WSL hãy cài vào WSL. Với VS Code Windows cục bộ, dùng thư mục trên ổ đĩa Windows và WSL Ubuntu-24.04. Cấu hình khác có thể đặt neoFramework.distribution. Mở workspace tin cậy, nhấn Ctrl+Shift+P và tìm Neo.
 
 - **Check Neo Installation** hiển thị phiên bản.
 - **Run Boot Skill (Offline)** đọc log đang mở. **Analyze Active Log** chạy quy tắc BSP.
@@ -28,7 +57,7 @@ Trong VS Code chọn Extensions → Install from VSIX và mở neo-framework-0.4
 
 Không yêu cầu tài khoản Copilot. Muốn dùng Phi-3, chạy Ollama tại 127.0.0.1:11434 trong cùng môi trường Linux và kiểm tra bằng `"$NEO" models`. Chỉ cần phi3:latest, phi3:mini hoặc phi3:3.8b. Qwen3.5:4b là tùy chọn. Tắt tính năng cloud của Ollama. Không tự tải model.
 
-## Trace log → C và RAG cục bộ
+## Trace log → C và RAG cục bộ khi dùng --mode scan
 
 Từ thư mục gốc của dự án, thay đường dẫn và số dòng bằng giá trị thực. Log .log, .txt hoặc .dmesg phải nằm trong thư mục đó. Số dòng bắt đầu từ 1.
 
@@ -47,7 +76,7 @@ Mặc định tra cứu không gọi AI. Với --assist, Neo gửi từ khóa, t
 
 ## Copilot Agent Skills
 
-Từ thư mục gốc dự án muốn sử dụng, sao chép các skill cần thiết vào .github/skills sau khi kiểm tra nội dung. Ví dụ cho toàn bộ 8 skill, không ghi đè file hiện có.
+Từ thư mục gốc dự án muốn sử dụng, sao chép các skill cần thiết vào .github/skills sau khi kiểm tra nội dung. Ví dụ cho toàn bộ 10 skill, không ghi đè file hiện có.
 
 ```bash
 mkdir -p .github/skills
@@ -70,7 +99,7 @@ Với [Claude Code](https://code.claude.com/docs/en/mcp), chạy từ thư mục
 claude mcp add --transport stdio neo -- "$HOME/.local/opt/neo-framework/neo" mcp --root "$PWD"
 ```
 
-Công cụ gồm neo_turn (xem plan boot hoặc broadband), neo_bsp, neo_run (boot), neo_trace và neo_cost (phiên MCP). Không mở cổng mạng. Chỉ dùng trong thư mục tin cậy. Thông tin trả cho client có thể gồm đường dẫn, tên hàm và phát hiện. Không cung cấp source excerpt mặc định. --share-code cho phép gửi snippet tới client. --allow-local cho phép neo_run gọi Ollama khi client đồng thời gửi assist=true. Kiểm tra chính sách nội bộ trước khi bật. MCP không cấp quota cho client.
+Công cụ gồm neo_turn (xem plan boot hoặc broadband), neo_bsp, neo_run (boot), neo_trace, neo_graph và neo_cost (phiên MCP). Không mở cổng mạng. Chỉ dùng trong thư mục tin cậy. Thông tin trả cho client có thể gồm đường dẫn, tên hàm và phát hiện. Không cung cấp source excerpt mặc định. --share-code cho phép gửi snippet tới client. --allow-local cho phép neo_run gọi Ollama khi client đồng thời gửi assist=true. Kiểm tra chính sách nội bộ trước khi bật. MCP không cấp quota cho client.
 
 ## Dùng thêm các tính năng CLI
 

@@ -1,3 +1,42 @@
+# Neo Framework 0.5.0 • Linux 6.6
+
+[Chỉ số và từng cạnh của đường gọi](./kernel-6.6.json) · [Mã nguồn kernel tham chiếu](https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz)
+
+Chạy trên WSL2 Ubuntu 24.04 x86-64, CPU Intel i7-10700, 10 worker. SHA-256 tar.xz d926a06c63dd8ac7df3f86ee1ffc2ce2a3b81a2d168484e76b5b389aba8e56d0 đối chiếu với [danh sách của kernel.org](https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc). Không kèm source kernel hoặc index trong gói.
+
+| Chỉ số | Kết quả |
+|---|---:|
+| Tệp thường trong cây nguồn | 81.703 |
+| Tệp C/header đã phân tích | 56.929 / 56.929 |
+| Hàm và vector 384 chiều | 673.899 |
+| Biểu thức gọi nhận diện được | 3.946.777 |
+| Tệp có lỗi cú pháp hoặc cần phục hồi | 20.483 |
+| Dung lượng chỉ mục | 737.607.680 byte |
+| Thời gian xây chỉ mục CLI | 52,664 s |
+| Lượt gọi model | 0 |
+
+Mọi tệp C/header đã được đưa vào trình phân tích. Lỗi cú pháp cục bộ có thể làm thiếu hoặc sai kết quả. Không dùng số lượng biểu thức gọi để suy ra số cạnh đã phân giải. Không tính thời gian tải, giải nén hoặc biên dịch kernel.
+
+## Kiểm tra trên toàn bộ chỉ mục
+
+Trung vị ba lượt mỗi bài, gồm khởi động CLI. Lặp lại bằng python3 "$HOME/.local/opt/neo-framework/plugins/bench_kernel66.py" tại gốc Linux 6.6 sau khi lập chỉ mục.
+
+| Đầu vào | Kiểm tra | Trung vị |
+|---|---|---:|
+| Lỗi PCIe của [OpenWrt #8295](https://github.com/openwrt/openwrt/issues/8295) | mt7621_pcie_probe dòng 502 | 252,6 ms |
+| Lỗi cấp phát PCI BAR cùng log | pci_assign_resource dòng 356 | 369,1 ms |
+| Link down của [OpenWrt #17320](https://github.com/openwrt/openwrt/issues/17320) | phylink_link_down dòng 1408 trong top 3 | 305,6 ms |
+| Symbol mt7530_setup | Định nghĩa dòng 2192 | 139,4 ms |
+| Vector cho ethernet transmit watchdog | mv643xx_eth_tx_timeout dòng 2600 trong top 5 | 368,5 ms |
+| Reset timeout của [OpenWrt #18405](https://github.com/openwrt/openwrt/issues/18405) | Ba dòng và đường 7 cạnh đến mt7530_setup | 328,6 ms |
+
+Đường từ [mt7530_probe](https://github.com/torvalds/linux/blob/v6.6/drivers/net/dsa/mt7530-mdio.c#L217) qua DSA có năm lời gọi trực tiếp và hai bước qua callback. Đã kiểm tra số dòng, tên hàm và điểm gán callback trong source Linux 6.6. Xem [ds->ops->setup](https://github.com/torvalds/linux/blob/v6.6/net/dsa/dsa.c#L652), [gán setup](https://github.com/torvalds/linux/blob/v6.6/drivers/net/dsa/mt7530.c#L3113), [gọi sw_setup](https://github.com/torvalds/linux/blob/v6.6/drivers/net/dsa/mt7530.c#L3039) và [bảng chip](https://github.com/torvalds/linux/blob/v6.6/drivers/net/dsa/mt7530.c#L3152).
+
+Các bài trên là hồi quy, không phải đánh giá độ chính xác trên mẫu độc lập. Ba log được phát lại bằng các cụm thông báo chọn lọc. Phiên bản kernel của thiết bị có thể khác. Không build, flash hay chạy kernel trên router. Không dùng LLM cho việc lập chỉ mục hay các bài này.
+
+## Các báo cáo trước đây
+
+
 # Neo Framework 0.4.0 • Linux broadband
 
 Đo trên CPU Intel Core i7-10700, WSL2 Ubuntu 24.04, Ollama 0.40.24, chỉ loopback, một model trong bộ nhớ. [Kết quả thô](./benchmark04.jsonl). Mỗi phép đo là một lượt, gồm thời gian khởi động CLI và nạp hoặc đổi model nếu có.

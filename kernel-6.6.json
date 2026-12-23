@@ -1,0 +1,209 @@
+{
+  "verify_ms": 13735.5,
+  "measurements": [
+    {
+      "test": "probe",
+      "ms": [
+        252.6,
+        242.5,
+        278.2
+      ],
+      "median_ms": 252.6,
+      "top": [
+        [
+          "mt7621_pcie_probe",
+          502,
+          "literal"
+        ],
+        [
+          "xilinx_pcie_probe",
+          586,
+          "literal"
+        ],
+        [
+          "altera_pcie_probe",
+          785,
+          "literal"
+        ]
+      ]
+    },
+    {
+      "test": "pci",
+      "ms": [
+        359.0,
+        369.1,
+        372.1
+      ],
+      "median_ms": 369.1,
+      "top": [
+        [
+          "pci_assign_resource",
+          356,
+          "format_candidate"
+        ]
+      ]
+    },
+    {
+      "test": "link-down",
+      "ms": [
+        340.5,
+        294.2,
+        305.6
+      ],
+      "median_ms": 305.6,
+      "top": [
+        [
+          "phylink_link_down",
+          1408,
+          "literal"
+        ],
+        [
+          "skge_link_down",
+          1078,
+          "literal"
+        ],
+        [
+          "sky2_link_down",
+          2220,
+          "literal"
+        ]
+      ]
+    },
+    {
+      "test": "symbol",
+      "ms": [
+        144.6,
+        139.4,
+        129.6
+      ],
+      "median_ms": 139.4,
+      "top": [
+        [
+          "mt7530_setup",
+          2192,
+          "symbol"
+        ]
+      ]
+    },
+    {
+      "test": "embedding",
+      "ms": [
+        399.5,
+        368.5,
+        327.5
+      ],
+      "median_ms": 368.5,
+      "top": [
+        [
+          "mv643xx_eth_tx_timeout",
+          2600,
+          "vector"
+        ],
+        [
+          "pxa168_eth_tx_timeout",
+          745,
+          "vector"
+        ],
+        [
+          "sh_eth_tx_timeout",
+          2455,
+          "vector"
+        ]
+      ]
+    },
+    {
+      "test": "log-to-callback-path",
+      "ms": [
+        313.1,
+        351.5,
+        328.6
+      ],
+      "median_ms": 328.6
+    }
+  ],
+  "tree_files": 81703,
+  "files": 56929,
+  "bytes": 1217759763,
+  "functions": 673899,
+  "call_sites": 3946777,
+  "initializers": 610847,
+  "literals": 581360,
+  "files_with_parse_errors": 20483,
+  "dimensions": 384,
+  "index_bytes": 737607680,
+  "path": [
+    {
+      "caller": "mt7530_probe",
+      "callee": "dsa_register_switch",
+      "path": "drivers/net/dsa/mt7530-mdio.c",
+      "line": 217,
+      "kind": "direct_candidate"
+    },
+    {
+      "caller": "dsa_register_switch",
+      "callee": "dsa_switch_probe",
+      "path": "net/dsa/dsa.c",
+      "line": 1544,
+      "kind": "direct_candidate"
+    },
+    {
+      "caller": "dsa_switch_probe",
+      "callee": "dsa_tree_setup",
+      "path": "net/dsa/dsa.c",
+      "line": 1530,
+      "kind": "direct_candidate"
+    },
+    {
+      "caller": "dsa_tree_setup",
+      "callee": "dsa_tree_setup_switches",
+      "path": "net/dsa/dsa.c",
+      "line": 889,
+      "kind": "direct_candidate"
+    },
+    {
+      "caller": "dsa_tree_setup_switches",
+      "callee": "dsa_switch_setup",
+      "path": "net/dsa/dsa.c",
+      "line": 786,
+      "kind": "direct_candidate"
+    },
+    {
+      "caller": "dsa_switch_setup",
+      "callee": "mt753x_setup",
+      "path": "net/dsa/dsa.c",
+      "line": 652,
+      "kind": "typed_callback_candidate",
+      "member": "setup",
+      "owner": "dsa_switch_ops",
+      "binding_path": "drivers/net/dsa/mt7530.c",
+      "binding_line": 3113
+    },
+    {
+      "caller": "mt753x_setup",
+      "callee": "mt7530_setup",
+      "path": "drivers/net/dsa/mt7530.c",
+      "line": 3039,
+      "kind": "typed_callback_candidate",
+      "member": "sw_setup",
+      "owner": "mt753x_info",
+      "binding_path": "drivers/net/dsa/mt7530.c",
+      "binding_line": 3152
+    }
+  ],
+  "model_requests": 0,
+  "build": {
+    "tree_files": 81703,
+    "files": 56929,
+    "bytes": 1217759763,
+    "functions": 673899,
+    "call_sites": 3946777,
+    "initializers": 610847,
+    "literals": 581360,
+    "files_with_parse_errors": 20483,
+    "dimensions": 384,
+    "model_requests": 0,
+    "version": "0.5.0",
+    "seconds": 52.664,
+    "index_bytes": 737607680
+  }
+}
